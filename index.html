@@ -33,20 +33,7 @@
     <input type="email" id="visiteur-e-mail" name="visiteur-e-mail" placeholder="Ex: jean.dupont@email.com" required>
   </div>
 
-  <!-- Ligne 3 : Objet de la visite (Menu déroulant dynamique) -->
-  <div class="champ-full">
-    <label for="visiteur-objet">Objet de la visite *</label>
-    <select id="visiteur-objet" name="visiteur-objet" required>
-      <option value="" disabled selected>-- Choisir une option --</option>
-      <!-- Ces groupes d'options seront remplis dynamiquement par le JS -->
-      <optgroup label="Visiter un membre du personnel" id="groupe-personnel">
-        <!-- Les formateurs/membres chargés depuis WP iront ici -->
-      </optgroup>
-      <optgroup label="Suivre une formation" id="groupe-formations">
-        <!-- Les formations chargées depuis WP iront ici -->
-      </optgroup>
-    </select>
-  </div>
+  
 
   <!-- Bouton de validation -->
   <button type="submit">Valider mon entrée</button>
