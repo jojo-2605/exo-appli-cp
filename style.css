@@ -8,8 +8,50 @@ body {
   margin: 0;
 }
 
-/* Carte du formulaire adaptée pour tablette */
-#form-visiteur {
+/* --- LOGIQUE D'AFFICHAGE DES ONGLETS --- */
+
+/* Par défaut, on cache les écrans */
+.tab-pane {
+  display: none;
+}
+
+/* On affiche uniquement l'écran actif */
+.tab-pane.active {
+  display: block;
+}
+
+/* Style de la navigation par onglets */
+.tabs-navigation {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: bold;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+/* Style de l'onglet quand il est actif */
+.tab-btn.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+/* --- DESIGN DES FORMULAIRES (Entrée & Sortie) --- */
+
+/* Carte des formulaires adaptée pour tablette */
+#form-visiteur, 
+#form-sortie {
   width: 400px;
   min-height: 480px;
   background: #fff;
@@ -21,7 +63,8 @@ body {
   flex-direction: column;
 }
 
-#form-visiteur h2 {
+#form-visiteur h2, 
+#form-sortie h2 {
   font-size: 20px;
   margin-top: 0;
   margin-bottom: 20px;
@@ -50,7 +93,8 @@ body {
 }
 
 /* Textes et libellés */
-#form-visiteur label {
+#form-visiteur label, 
+#form-sortie label {
   font-size: 13px;
   font-weight: bold;
   margin-bottom: 6px;
@@ -59,7 +103,9 @@ body {
 
 /* Style commun pour les Inputs et le Select */
 #form-visiteur input, 
-#form-visiteur select {
+#form-visiteur select, 
+#form-sortie input, 
+#form-sortie select {
   width: 100%;
   padding: 10px;
   font-size: 14px;
@@ -72,12 +118,15 @@ body {
 }
 
 #form-visiteur input:focus, 
-#form-visiteur select:focus {
+#form-visiteur select:focus, 
+#form-sortie input:focus, 
+#form-sortie select:focus {
   border-color: #007bff;
 }
 
 /* Bouton de validation */
-#form-visiteur button {
+#form-visiteur button, 
+#form-sortie button {
   width: 100%;
   padding: 12px;
   background-color: #007bff;
@@ -87,16 +136,18 @@ body {
   font-size: 15px;
   font-weight: bold;
   cursor: pointer;
-  margin-top: 15px;
+  margin-top: auto; /* Pousse le bouton vers le bas pour garder la même hauteur de carte */
   transition: background-color 0.2s;
 }
 
-#form-visiteur button:hover {
+#form-visiteur button:hover, 
+#form-sortie button:hover {
   background-color: #0056b3;
 }
 
 /* Zone de retour utilisateur (Succès / Erreur) */
-#message-reponse {
+#message-reponse, 
+#message-reponse-sortie {
   margin-top: 15px;
   font-size: 14px;
   font-weight: bold;

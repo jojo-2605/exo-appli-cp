@@ -4,42 +4,67 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
-  <script src="js/api.js" defer></script>
+  <script src="js/design.js" defer></script>
   <script src="js/config.js" defer></script>
   <script src="js/main.js" defer></script>
   <title>app-exo</title>
 </head>
 <body>
   <div>
-    <form id="form-visiteur">
-  <h2>Enregistrement Visiteur</h2>
+  <div class="tabs-navigation">
+    <button class="tab-btn active" data-target="ecran-entree">Entrée</button>
+    <button class="tab-btn" data-target="ecran-sortie">Sortie</button>
+  </div>
 
-  <!-- Ligne 1 : Nom + Prénom côte à côte -->
-  <div class="champs-row">
-    <div class="champ-col">
-      <label for="visiteur-nom">Nom *</label>
-      <input type="text" id="visiteur-nom" name="visiteur-nom">
+  <div class="tabs-content">
+    
+    <div id="ecran-entree" class="tab-pane active">
+      <form id="form-visiteur">
+        <h2>Enregistrement Visiteur</h2>
+        <div class="champs-row">
+          <div class="champ-col">
+            <label for="visiteur-nom">Nom *</label>
+            <input type="text" id="visiteur-nom" name="visiteur-nom">
+          </div>
+          
+          <div class="champ-col">
+            <label for="visiteur-prenom">Prénom *</label>
+            <input type="text" id="visiteur-prenom" name="visiteur-prenom">
+          </div>
+        </div>
+        
+        <div class="champ-full">
+          <label for="visiteur-email">Email *</label>
+          <input type="email" id="visiteur-email" name="visiteur-email">
+        </div>
+        
+        <button type="submit">Valider mon entrée</button>
+         <div id="message-reponse"></div>
+      </form>
     </div>
 
-    <div class="champ-col">
-      <label for="visiteur-prenom">Prénom *</label>
-      <input type="text" id="visiteur-prenom" name="visiteur-prenom">
+    <div id="ecran-sortie" class="tab-pane">
+      <form id="form-sortie">
+        <h2>Sortie Visiteur</h2>
+        
+        <div class="champs-row">
+          <div class="champ-col">
+            <label for="sortie-id">ID Visiteur</label>
+            <input type="text" id="sortie-id" name="sortie-id">
+          </div>
+          
+          <div class="champ-col">
+            <label for="sortie-email">Email</label>
+            <input type="email" id="sortie-email" name="sortie-email">
+          </div>
+        </div>
+        
+        <button type="submit">Valider ma sortie</button>
+        <div id="message-reponse-sortie"></div>
+      </form>
     </div>
-  </div>
 
-  <!-- Ligne 2 : Email seul sur toute la largeur -->
-  <div class="champ-full">
-    <label for="visiteur-email">Email *</label>
-    <input type="email" id="visiteur-email" name="visiteur-email">
   </div>
-
-
-  <!-- Bouton de validation -->
-  <button type="submit">Valider mon entrée</button>
-  
-  <!-- Zone de message de retour -->
-  <div id="message-reponse"></div>
-</form>
-  </div>
+</div>
 </body>
 </html>
