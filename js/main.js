@@ -11,15 +11,25 @@ $myForm.addEventListener('submit', async (e) => {
   
   const dataForm = new FormData($myForm);
   const newData = Object.fromEntries(dataForm);
-  
   //console.log(newdata);
+
+  let typeVisite = "Standard";
+  let detailsId = 0;
+  
+  if(document.querySelector('.input_visitor').checked){
+    typeVisite = 'Personnel';
+    detailsId = $listVisitorMain.value;
+  }else if (document.querySelector('.input_formation').checked){
+    typeVisite = "Formation";
+    detailsId = $listFormationMain.value;
+  }
   
   const dataVisitor = {
     nom: newData['visiteur-nom'],
     prenom: newData['visiteur-prenom'],
     email: newData['visiteur-email'],
-    type: "Standard",
-    details: 1,
+    type: typeVisite,
+    details: parseInt(detailsId),
     date: new Date().toISOString().split('T')[0],
     heure_entree: new Date().toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})
   }
