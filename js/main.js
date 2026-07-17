@@ -1,6 +1,9 @@
 const urlApi = "https://ingrwf13.cepegra-frontend.xyz/wp_6/wp-json/quivala/v1"
+const urlApiwp = "https://ingrwf13.cepegra-frontend.xyz/wp_6/wp-json/wp/v2"
 const $myForm = document.querySelector("#form-visiteur")
 const $exitForm = document.querySelector("#form-sortie");
+const $listVisitorMain = document.querySelector('#select-visite');
+const $listFormationMain = document.querySelector('#select-formation');
 
 /*---  entrée des donnée des visiteurs  ---*/
 $myForm.addEventListener('submit', async (e) => {
@@ -67,3 +70,44 @@ $exitForm.addEventListener('submit', async (e) => {
     }
   catch (err) {console.log(err)}
 });
+
+/*--- implémenter les formation et personnel dans la liste ---*/
+//personel
+const optPersonnel = async () => {
+  try {
+    let resp = await fetch(`${urlApiwp}/personnel`)
+    const dataJson = await resp.json();
+    console.log(dataJson);
+
+    dataJson.forEach( personne => {
+    const opt = document.createElement('option');
+    opt.value = personne.id;
+    opt.textContent = `${personne.acf.personnel_nom} ${personne.acf.personnel_prenom}`;
+
+    $listVisitorMain.appendChild(opt);
+    });
+    }
+  catch (err) {console.log(err)};
+};
+
+optPersonnel();
+
+//formation
+const optFormation = async () => {
+  try {
+    let resp = await fetch(`${urlApiwp}/formation`)
+    const dataJson = await resp.json();
+    console.log(dataJson);
+
+    dataJson.forEach( formation => {
+    const opt = document.createElement('option');
+    opt.value = formation.id;
+    opt.textContent = `${formation.acf.formation_nom} - Local ${formation.acf.formation_local}`;
+
+    $listFormationMain.appendChild(opt);
+    });
+    }
+  catch (err) {console.log(err)};
+};
+
+optFormation();
