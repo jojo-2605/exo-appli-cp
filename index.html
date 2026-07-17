@@ -37,6 +37,36 @@
           <label for="visiteur-email">Email *</label>
           <input type="email" id="visiteur-email" name="visiteur-email">
         </div>
+
+        <div class="champ-full">
+          <label>Objet de la visite *</label>
+          
+          <div class="ligne-radio">
+            <!-- Option Visite -->
+            <label class="label-radio">
+              <span>Visite</span>
+              <input class="input_visitor" type="radio" name="visiteur-type-choix" value="Personnel" required>
+            </label>
+            
+            <!-- Option Formation -->
+            <label class="label-radio">
+              <span>Formation</span>
+              <input class="input_formation" type="radio" name="visiteur-type-choix" value="Formation">
+            </label>
+          </div>
+
+          <div id="zone-visite" class="sous-zone-objet" style="display: none; margin-top: 15px;">
+              <select id="select-visite" name="visiteur-details-visite">
+                <option value="" disabled selected>-- Choisir un formateur --</option>
+              </select>
+            </div>
+            <!-- Le sous-menu pour la Formation (caché par défaut) -->
+            <div id="zone-formation" class="sous-zone-objet" style="display: none; margin-top: 15px;">
+              <select id="select-formation" name="visiteur-details-formation">
+                <option value="" disabled selected>-- Choisir une formation --</option>
+              </select>
+            </div>
+        </div>
         
         <button type="submit">Valider mon entrée</button>
          <div id="message-reponse"></div>

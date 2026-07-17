@@ -154,3 +154,36 @@ body {
   text-align: center;
   min-height: 20px;
 }
+
+/* Le conteneur qui aligne les deux blocs de boutons */
+.ligne-radio {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 30px; /* Espace entre le bloc "Visite" et le bloc "Formation" */
+  margin-top: 10px;
+}
+
+/* Le style unique pour les étiquettes des boutons radio */
+#form-visiteur .ligne-radio .label-radio {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 6px; /* Ajuste ce chiffre pour rapprocher ou éloigner le texte du rond (ex: 4px ou 6px) */
+  width: auto !important; /* Force à annuler le 100% imposé ailleurs */
+  margin: 0 !important; /* Supprime toutes les marges qui écartaient les éléments */
+  cursor: pointer;
+  font-weight: normal; /* Optionnel : met le texte en normal plutôt qu'en gras comme les grands titres */
+}
+
+/* On s'assure que le petit rond n'a aucune marge parasite */
+.ligne-radio .label-radio input[type="radio"] {
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Style pour espacer légèrement les sous-zones qui vont apparaître */
+.sous-zone-objet {
+  width: 100%;
+}
