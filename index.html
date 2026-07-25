@@ -7,94 +7,180 @@
   <script src="js/design.js" defer></script>
   <script src="js/config.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/retour.js" defer></script>
   <title>app-exo</title>
 </head>
 <body>
   <div>
-  <div class="tabs-navigation">
-    <button class="tab-btn active" data-target="ecran-entree">Entrée</button>
-    <button class="tab-btn" data-target="ecran-sortie">Sortie</button>
-  </div>
+    <!-- NAVIGATION PAR ONGLETS (Entrée / Sortie) -->
+    <div class="tabs-navigation">
+      <button class="tab-btn active" data-target="ecran-entree">Entrée</button>
+      <button class="tab-btn" data-target="ecran-sortie">Sortie</button>
+    </div>
 
-  <div class="tabs-content">
-    
-    <div id="ecran-entree" class="tab-pane active">
-      <form id="form-visiteur">
-        <h2>Enregistrement Visiteur</h2>
-        <div class="champs-row">
-          <div class="champ-col">
-            <label for="visiteur-nom">Nom *</label>
-            <input type="text" id="visiteur-nom" name="visiteur-nom">
-          </div>
-          
-          <div class="champ-col">
-            <label for="visiteur-prenom">Prénom *</label>
-            <input type="text" id="visiteur-prenom" name="visiteur-prenom">
-          </div>
-        </div>
+    <div class="tabs-content">
+      
+      <!-- ÉCRAN ENTRÉE -->
+      <div id="ecran-entree" class="tab-pane active">
         
-        <div class="champ-full">
-          <label for="visiteur-email">Email *</label>
-          <input type="email" id="visiteur-email" name="visiteur-email">
-        </div>
-
-        <div class="champ-full">
-          <label>Objet de la visite *</label>
+        <!-- ÉTAPE A : Formulaire Entrée Standard -->
+        <form id="form-visiteur" class="form-card">
+          <h2>Enregistrement Visiteur</h2>
           
-          <div class="ligne-radio">
-            <!-- Option Visite -->
-            <label class="label-radio">
-              <span>Visite</span>
-              <input class="input_visitor" type="radio" name="visiteur-type-choix" value="Personnel" required>
-            </label>
+          <div class="champs-row">
+            <div class="champ-col">
+              <label for="visiteur-nom">Nom *</label>
+              <input type="text" id="visiteur-nom" name="visiteur-nom" required>
+            </div>
             
-            <!-- Option Formation -->
-            <label class="label-radio">
-              <span>Formation</span>
-              <input class="input_formation" type="radio" name="visiteur-type-choix" value="Formation">
-            </label>
+            <div class="champ-col">
+              <label for="visiteur-prenom">Prénom *</label>
+              <input type="text" id="visiteur-prenom" name="visiteur-prenom" required>
+            </div>
+          </div>
+          
+          <div class="champ-full">
+            <label for="visiteur-email">Email *</label>
+            <input type="email" id="visiteur-email" name="visiteur-email" required>
           </div>
 
-          <div id="zone-visite" class="sous-zone-objet" style="display: none; margin-top: 15px;">
+          <div class="champ-full">
+            <label>Objet de la visite *</label>
+            
+            <div class="ligne-radio">
+              <label class="label-radio">
+                <span>Visite</span>
+                <input class="input_visitor" type="radio" name="visiteur-type-choix" value="Personnel" required>
+              </label>
+              
+              <label class="label-radio">
+                <span>Formation</span>
+                <input class="input_formation" type="radio" name="visiteur-type-choix" value="Formation">
+              </label>
+            </div>
+
+            <div id="zone-visite" class="sous-zone-objet">
               <select id="select-visite" name="visiteur-details-visite">
                 <option value="" disabled selected>-- Choisir un formateur --</option>
               </select>
             </div>
-            <!-- Le sous-menu pour la Formation (caché par défaut) -->
-            <div id="zone-formation" class="sous-zone-objet" style="display: none; margin-top: 15px;">
+
+            <div id="zone-formation" class="sous-zone-objet">
               <select id="select-formation" name="visiteur-details-formation">
                 <option value="" disabled selected>-- Choisir une formation --</option>
               </select>
             </div>
-        </div>
-        
-        <button type="submit">Valider mon entrée</button>
-         <div id="message-reponse"></div>
-      </form>
-    </div>
-
-    <div id="ecran-sortie" class="tab-pane">
-      <form id="form-sortie">
-        <h2>Sortie Visiteur</h2>
-        
-        <div class="champs-row">
-          <div class="champ-col">
-            <label for="sortie-id">ID Visiteur</label>
-            <input type="text" id="sortie-id" name="sortie-id">
           </div>
           
-          <div class="champ-col">
-            <label for="sortie-email">Email</label>
-            <input type="email" id="sortie-email" name="sortie-email">
-          </div>
-        </div>
-        
-        <button type="submit">Valider ma sortie</button>
-        <div id="message-reponse-sortie"></div>
-      </form>
-    </div>
+          <button type="submit">Valider mon entrée</button>
 
+          <!-- Bouton/Lien d'accès au flux Retour -->
+          <div class="zone-action-retour">
+            <button type="button" id="btn-passer-retour" class="btn-link">
+              Déjà venu ? Cliquez ici
+            </button>
+          </div>
+          <div id="message-reponse"></div>
+        </form>
+
+        <!-- ÉTAPE B : Formulaire de Saisie ID (Visiteur Retour) -->
+        <div id="zone-retour-id" class="form-card bloc-retour">
+          <h2>Retour d'un visiteur</h2>
+          <p class="sub-title">Saisissez votre ID pour vous reconnaître rapidement.</p>
+
+          <form id="form-recherche-retour">
+            <div class="champ-full">
+              <label for="retour-id">Votre ID Visiteur *</label>
+              <input type="text" id="retour-id" name="retour-id" placeholder="ex: VIS-102" required>
+            </div>
+            
+            <button type="submit">Rechercher</button>
+            <button type="button" id="btn-annuler-retour" class="btn-secondary">Première visite</button>
+          </form>
+        </div>
+
+        <!-- ÉTAPE C : Confirmation du profil et Choix du Motif -->
+        <div id="zone-retour-confirmation" class="form-card bloc-retour">
+          <h2 id="retour-bienvenue">Bonjour !</h2>
+          <p id="retour-info-visite" class="info-derniere-visite"></p>
+
+          <div class="champ-full">
+            <label>Que souhaitez-vous faire aujourd'hui ?</label>
+            
+            <div class="actions-column">
+              <button type="button" id="btn-meme-motif">
+                Re-entrer pour la même raison
+              </button>
+              <button type="button" id="btn-autre-motif" class="btn-secondary">
+                Choisir une autre raison
+              </button>
+            </div>
+          </div>
+
+          <!-- Zone affichée si "Choisir une autre raison" -->
+          <div id="zone-retour-autre-choix" class="sous-zone-nouveau-motif">
+            <div class="champ-full">
+              <label>Nouveau motif :</label>
+              <div class="ligne-radio">
+                <label class="label-radio">
+                  <span>Visite</span>
+                  <input class="input_visitor_retour" type="radio" name="retour-type-choix" value="Personnel">
+                </label>
+                <label class="label-radio">
+                  <span>Formation</span>
+                  <input class="input_formation_retour" type="radio" name="retour-type-choix" value="Formation">
+                </label>
+              </div>
+
+              <div id="zone-visite-retour" class="sous-zone-objet">
+                <select id="select-visite-retour">
+                  <option value="" disabled selected>-- Choisir un formateur --</option>
+                </select>
+              </div>
+
+              <div id="zone-formation-retour" class="sous-zone-objet">
+                <select id="select-formation-retour">
+                  <option value="" disabled selected>-- Choisir une formation --</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="button" id="btn-valider-autre-motif">
+              Valider mon entrée
+            </button>
+          </div>
+
+          <button type="button" id="btn-retour-debut" class="btn-link">Recommencer</button>
+        </div>
+
+        <!-- Zone d'affichage des messages pour le flux retour -->
+        <div id="message-statut-retour" class="message-statut"></div>
+
+      </div>
+
+      <!-- ÉCRAN SORTIE -->
+      <div id="ecran-sortie" class="tab-pane">
+        <form id="form-sortie" class="form-card">
+          <h2>Sortie Visiteur</h2>
+          
+          <div class="champs-row">
+            <div class="champ-col">
+              <label for="sortie-id">ID Visiteur</label>
+              <input type="text" id="sortie-id" name="sortie-id">
+            </div>
+            
+            <div class="champ-col">
+              <label for="sortie-email">Email</label>
+              <input type="email" id="sortie-email" name="sortie-email">
+            </div>
+          </div>
+          
+          <button type="submit">Valider ma sortie</button>
+          <div id="message-reponse-sortie"></div>
+        </form>
+      </div>
+
+    </div>
   </div>
-</div>
 </body>
 </html>
