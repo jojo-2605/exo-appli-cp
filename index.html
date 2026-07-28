@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
   <script src="js/design.js" defer></script>
   <script src="js/config.js" defer></script>
+  <script src="js/badge.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/retour.js" defer></script>
   <title>app-exo</title>
@@ -180,6 +182,37 @@
         </form>
       </div>
 
+    </div>
+
+    <!-- Carte de l'étiquette (Badge Visiteur) -->
+     <div id="badge-visiteur" class="form-card" style="display: none;">
+      <div class="badge-header">
+        <h3>Badge Visiteur</h3>
+        <span id="badge-id" class="badge-tag">ID: --</span>
+      </div>
+      
+      <div class="badge-body">
+        <h2 id="badge-nom-prenom">Nom Prénom</h2>
+        
+        <div class="badge-details-grid">
+          <div class="badge-detail-item">
+            <span class="badge-label">Formateur / Formation</span>
+            <span id="badge-motif" class="badge-value">--</span>
+          </div>
+          <div class="badge-detail-item">
+            <span class="badge-label">Local</span>
+            <span id="badge-local" class="badge-value">--</span>
+          </div>
+        </div>
+        
+        <!-- Zone réservée QR Code -->
+        <div id="badge-qrcode"></div>
+      </div>
+      
+      <div class="badge-actions">
+        <button type="button" onclick="window.print()">Imprimer l'étiquette</button>
+        <button type="button" id="btn-retour-accueil" class="btn-secondary">Terminer</button>
+      </div>
     </div>
   </div>
 </body>
