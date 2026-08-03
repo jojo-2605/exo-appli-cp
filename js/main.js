@@ -84,6 +84,9 @@ $myForm.addEventListener('submit', async (e) => {
    3. GESTION DE LA SORTIE D'UN VISITEUR
    ========================================================================== */
 
+// Récupération de l'élément HTML pour le message de sortie
+const $msgSortie = document.querySelector("#message-reponse-sortie");
+
 $exitForm.addEventListener('submit', async (e) => {
   e.preventDefault();
 
@@ -91,22 +94,20 @@ $exitForm.addEventListener('submit', async (e) => {
   const dataForm = new FormData($exitForm);
   const newData = Object.fromEntries(dataForm);
 
-  // Construction des identifiants requis pour marquer la fin de visite
   const dataVisitor = {
     email: newData['sortie-email'],
     id_visiteur: newData['sortie-id']
-  }
+  };
 
   const args = {
     method: 'POST',
     headers: {
-      "Content-Type" : "application/json"
+      "Content-Type": "application/json"
     },
     body: JSON.stringify(dataVisitor)
-  }
+  };
 
   try {
-    // Envoi au plugin WordPress sur l'endpoint /sortie pour fermer le mouvement
     let resp = await fetch(`${urlApi}/sortie`, args);
     const dataJson = await resp.json();
     console.log(dataJson);

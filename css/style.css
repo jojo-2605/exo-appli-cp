@@ -324,3 +324,14 @@ body {
 .badge-actions button {
   margin-top: 0; /* Annule le margin-top par défaut de .form-card button */
 }
+
+#message-reponse-sortie {
+  margin-top: 15px;
+  font-weight: bold;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+#message-reponse-sortie.error {
+  color: #c62828; /* Rouge */
+}
